@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" monitorInterval="10" packages="com.example.log4j2kafka">
+    <Appenders>
+        <KafkaSimple name="kafka" bootstrapServers="localhost:9092" topic="logs.demo" acks="1" lingerMs="10" retries="3" compressionType="lz4">
+            <PatternLayout pattern="%d{ISO8601} %-5p [%t] %c - %m%ex%n"/>
+<!--            <Properties>-->
+<!--                <Property name="batch.size">65536</Property>-->
+<!--                <Property name="max.in.flight.requests.per.connection">1</Property>-->
+<!--                <Property name="enable.idempotence">true</Property>-->
+<!--            </Properties>-->
+        </KafkaSimple>
+
+        <Console name="console" target="SYSTEM_OUT">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level %c{1.} - %msg%ex%n"/>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Root level="debug">
+            <AppenderRef ref="console"/>
+            <AppenderRef ref="kafka"/>
+        </Root>
+    </Loggers>
+</Configuration>
